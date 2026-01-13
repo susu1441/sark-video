@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dual Sync Video Switch</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="startBtn">▶ Dinlemeye Başla</button>
+
+<div id="wrap">
+    <div id="label">Kamera A · Yalın</div>
+
+    <video id="videoA" src="yalin.mp4"></video>
+    <video id="videoB" src="canozan.mp4"></video>
+</div>
+
+<p id="hint">İstediğin müziğe ışınlanmak için A kamerasına ya da B kamerasına geçiş yap.Karar senin!-Tek tuşla-A ya da B-</p>
+
+<script>
+const A = document.getElementById("videoA");
+const B = document.getElementById("videoB");
+const label = document.getElementById("label");
+const startBtn = document.getElementById("startBtn");
+
+let running = false;
+
+startBtn.onclick = ()=>{
+    A.play(); B.play();
+    A.muted=false; B.muted=true;
+    running = true;
+    startBtn.style.display="none";
+}
+
+function switchCam(cam){
+    if(!running) return alert("Önce ▶ Başlat'a bas.");
+
+    const t = A.currentTime;
+    A.currentTime = t;
+    B.currentTime = t;
+
+    if(cam==="A"){
+        A.style.opacity=1; B.style.opacity=0;
+        A.muted=false; B.muted=true;
+        label.innerText="Kamera A · Yalın";
+    }else{
+        A.style.opacity=0; B.style.opacity=1;
+        A.muted=true; B.muted=false;
+        label.innerText="Kamera B · Canozan";
+    }
+}
+
+document.addEventListener("keydown",(e)=>{
+    if(e.key==="a") switchCam("A");
+    if(e.key==="b") switchCam("B");
+});
+</script>
+</body>
+</html>
+
+
